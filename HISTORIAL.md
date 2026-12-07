@@ -105,3 +105,17 @@ Tableros" se perdía, y buscar una opción con mejor contraste.
 **Pendientes:**
 - Nada. Si prefiere un violeta casi negro, alcanza con cambiar `--violet` a `#2E1065`
   (contraste 9,95:1) o `#3B0764` (9,79:1).
+
+---
+
+**Qué se pidió:** dejar el violeta profundo (`#2E1065`) para que el título sea más legible.
+
+**Qué se hizo:**
+- Se cambió `--violet` a `#2E1065` en `style.css`, y `theme-color` + favicon en `index.html`.
+- Verificado sobre el render: fondo del header `rgb(46, 16, 101)`, título amarillo con
+  contraste **9,95:1**, borde inferior amarillo de 4 px intacto, 0 errores de consola.
+- Header vs fondo de página: 1,17:1 (baja diferencia de luminancia, por eso el borde
+  amarillo de 4 px sigue siendo el que separa visualmente las dos zonas).
+
+**Pendientes:**
+- Nada.
