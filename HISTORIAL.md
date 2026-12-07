@@ -84,3 +84,24 @@ cómo subirla a GitHub y publicarla en Vercel.
   compartir el link.
 - `data.json` incluye educación y salud que el tablero todavía no grafica: quedan listos
   para futuras secciones.
+
+---
+
+**Qué se pidió:** cambiar el violeta del encabezado porque el título amarillo "Censo 2022 -
+Tableros" se perdía, y buscar una opción con mejor contraste.
+
+**Qué se hizo:**
+- Se midieron contrastes del amarillo `#FACC15` sobre varios violetas: `#6D28D9` 4,64:1
+  (el anterior), `#5B21B6` 5,87:1, `#4C1D95` 7,15:1, `#312E81` 7,46:1, `#3B0764` 9,79:1,
+  `#2E1065` 9,95:1.
+- Se aplicó **`#4C1D95`** (violeta profundo): sube el contraste a 7,15:1 y el header sigue
+  leyéndose violeta y separado del fondo `#0F172A` (1,63:1) con el borde amarillo de 4 px.
+- Se actualizaron `--violet` en `style.css`, `theme-color` y el favicon en `index.html`.
+- Se generaron capturas de las tres mejores opciones y una comparación en
+  `.playwright-mcp/comparacion-header.png`.
+- Verificado sobre la página renderizada muestreando píxeles reales del header: el
+  contraste del amarillo es 7,15:1 en toda la zona del título.
+
+**Pendientes:**
+- Nada. Si prefiere un violeta casi negro, alcanza con cambiar `--violet` a `#2E1065`
+  (contraste 9,95:1) o `#3B0764` (9,79:1).

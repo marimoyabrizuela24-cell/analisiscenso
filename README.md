@@ -47,7 +47,8 @@ y abrir `http://localhost:8000`.
 
 - Tema oscuro: fondo `#0F172A`, tarjetas `#1E293B`, texto `#F8FAFC`,
   texto secundario `#CBD5E1`, líneas de grilla `#334155`.
-- Encabezado violeta `#6D28D9` con título amarillo `#FACC15` y borde inferior de 4 px.
+- Encabezado violeta profundo `#4C1D95` con título amarillo `#FACC15` y borde inferior de
+  4 px (contraste del título: 7,15:1; con el violeta anterior `#6D28D9` era 4,64:1).
 - Paleta de gráficos en orden fijo: `#FACC15`, `#8B5CF6`, `#E879F9`, `#2DD4BF`.
 - Tipografías de Google Fonts: Poppins 600 (títulos) e Inter (texto y números).
 - Bordes de 12 px, línea superior de color de 3 px, sin sombras pesadas y adaptable
@@ -109,3 +110,5 @@ vercel --prod
 - **2026-12-06**: se agrega el tablero web (`index.html`, `style.css`, `script.js` y
   `data.json`): 6 KPIs, 6 gráficos con Chart.js, tabla de provincias con buscador y
   orden, tabla de departamentos de Catamarca y pie con la fuente INDEC.
+- **2026-12-06**: se oscurece el encabezado de `#6D28D9` a `#4C1D95` para que el título
+  amarillo gane contraste (de 4,64:1 a 7,15:1).
