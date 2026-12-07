@@ -41,3 +41,12 @@
 **Pendientes:**
 - Nada del repo. Opcional: borrar el duplicado `datos_censo_2022 (1).xlsx` de Descargas.
 - Pendiente ajeno a esta carpeta: el push de `EspacioQenti` podría funcionar ahora con la misma credencial guardada (antes había fallado).
+
+---
+
+**Qué se pidió:** borrar el duplicado del Excel del censo en Descargas.
+
+**Qué se hizo:**
+- Se comparó el SHA256 del duplicado `datos_censo_2022 (1).xlsx` con el archivo del repo: idénticos.
+- Se borró `C:\Users\fabri\Downloads\datos_censo_2022 (1).xlsx`. Queda en Descargas el original `datos_censo_2022.xlsx` (19:53) y la copia versionada en el repo.
+- `EspacioQenti`: el usuario decidió dejarlo para otro momento (sigue con 2 commits sin subir).
