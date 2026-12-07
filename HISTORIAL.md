@@ -50,3 +50,37 @@
 - Se comparó el SHA256 del duplicado `datos_censo_2022 (1).xlsx` con el archivo del repo: idénticos.
 - Se borró `C:\Users\fabri\Downloads\datos_censo_2022 (1).xlsx`. Queda en Descargas el original `datos_censo_2022.xlsx` (19:53) y la copia versionada en el repo.
 - `EspacioQenti`: el usuario decidió dejarlo para otro momento (sigue con 2 commits sin subir).
+
+---
+
+**Qué se pidió:** armar una página web de dashboards con los datos del Censo 2022 del Excel
+(`index.html`, `style.css`, `script.js`, `data.json`), tema oscuro con la paleta indicada,
+KPIs, al menos 4 tipos de gráficos con Chart.js, tabla con buscador y orden, y explicar
+cómo subirla a GitHub y publicarla en Vercel.
+
+**Qué se hizo:**
+- Se leyó el Excel completo y se generó `data.json` (script temporal con `openpyxl`):
+  totales, 24 provincias con 12 indicadores, cocina agregada, censos 1869-2022,
+  mayores de 65, edades, Catamarca vs. país, 16 departamentos de Catamarca, educación y salud.
+  Controles: la suma de provincias da 45.892.285 y la cocina suma 15.932.302 hogares.
+- Se creó el sitio estático: `index.html` (encabezado violeta con borde amarillo de 4px,
+  6 KPIs, 6 gráficos, dos tablas, pie con fuente INDEC), `style.css` (tema oscuro con la
+  paleta pedida, tarjetas de 12px con línea superior de 3px, responsive) y `script.js`
+  (contadores animados, Chart.js, buscador sin acentos y orden por columnas con `aria-sort`).
+- Gráficos: barras verticales (población por provincia), dona (combustible para cocinar),
+  líneas (población por censo), pirámide de barras horizontales (edad y sexo), líneas
+  (65+ Argentina vs. Catamarca) y radar (Catamarca vs. país). Paleta en orden fijo
+  #FACC15, #8B5CF6, #E879F9, #2DD4BF.
+- Verificado con Playwright contra `python -m http.server 8123`: 6 gráficos renderizados,
+  0 errores y 0 advertencias de consola, 6 KPIs, tablas con 24 y 16 filas, buscador
+  ("cord" → Córdoba), orden asc/desc correcto y sin desborde horizontal en 1440 px y 390 px.
+  Contraste mínimo medido: 4,64:1 (título sobre violeta); el resto por encima de 7:1.
+- Se actualizó `README.md` con estructura, uso local (`python -m http.server`), diseño,
+  pasos para Vercel e historial de modificaciones.
+
+**Pendientes:**
+- Publicar en Vercel (importar el repo desde vercel.com/new, preset "Other", sin build).
+- Si el repo `analisiscenso` está privado, pasarlo a público desde Settings si se quiere
+  compartir el link.
+- `data.json` incluye educación y salud que el tablero todavía no grafica: quedan listos
+  para futuras secciones.

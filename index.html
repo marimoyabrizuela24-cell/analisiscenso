@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6D28D9">
+  <meta name="description" content="Tablero interactivo con datos del Censo Nacional 2022 (INDEC): población, hogares, vivienda, servicios y educación.">
+  <title>Censo 2022 - Tableros</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236D28D9'/%3E%3Crect x='14' y='34' width='9' height='16' fill='%23FACC15'/%3E%3Crect x='27' y='24' width='9' height='26' fill='%23FACC15'/%3E%3Crect x='40' y='14' width='9' height='36' fill='%23FACC15'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="hero">
+  <div class="hero__inner">
+    <div class="hero__meta">
+      <span class="badge">INDEC · Censo Nacional 2022</span>
+      <span class="hero__updated">Resultados definitivos</span>
+    </div>
+
+    <h1 class="hero__title">Censo 2022 - Tableros</h1>
+
+    <p class="hero__subtitle">
+      Un recorrido visual por la población, los hogares y las condiciones de vida
+      de Argentina y sus 24 jurisdicciones, según el Censo Nacional de Población,
+      Hogares y Viviendas 2022.
+    </p>
+
+    <ul class="hero__chips">
+      <li><span class="hero__chip-value" id="chipPoblacion">45.892.285</span> habitantes</li>
+      <li><span class="hero__chip-value" id="chipHogares">15.932.302</span> hogares</li>
+      <li><span class="hero__chip-value">24</span> jurisdicciones</li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="status" id="status" role="status" hidden>
+    No se pudo cargar <code>data.json</code>. Si abriste el archivo con doble clic,
+    probá servir la carpeta con un servidor local (por ejemplo
+    <code>python -m http.server</code>) o publicá el sitio en Vercel.
+  </div>
+
+  <section class="section" aria-labelledby="kpiTitle">
+    <div class="section__head">
+      <h2 id="kpiTitle" class="section__title">Números clave</h2>
+      <p class="section__hint">Argentina 2022, con la referencia de Catamarca en cada tarjeta.</p>
+    </div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+  </section>
+
+  <section class="section" aria-labelledby="paisTitle">
+    <div class="section__head">
+      <h2 id="paisTitle" class="section__title">El país en números</h2>
+      <p class="section__hint">Cuánto pesa cada provincia y cómo cambió la población a lo largo de los censos.</p>
+    </div>
+
+    <article class="card card--wide" style="--accent: #FACC15">
+      <header class="card__head">
+        <h3 class="card__title">Población por provincia · 2022</h3>
+        <p class="card__sub">Habitantes según el Censo 2022. Buenos Aires concentra casi 4 de cada 10 habitantes del país.</p>
+      </header>
+      <div class="chart-box chart-box--tall">
+        <canvas id="chartProvincias" role="img" aria-label="Gráfico de barras con la población de cada provincia argentina en 2022"></canvas>
+      </div>
+    </article>
+
+    <div class="grid-2">
+      <article class="card" style="--accent: #8B5CF6">
+        <header class="card__head">
+          <h3 class="card__title">Combustible para cocinar</h3>
+          <p class="card__sub">Hogares del país según el combustible principal que usan para cocinar.</p>
+        </header>
+        <div class="chart-box">
+          <canvas id="chartCocina" role="img" aria-label="Gráfico de dona con los hogares según combustible principal para cocinar"></canvas>
+        </div>
+      </article>
+
+      <article class="card" style="--accent: #E879F9">
+        <header class="card__head">
+          <h3 class="card__title">La población crece, cada vez más lento</h3>
+          <p class="card__sub">Población total del país en cada censo nacional, de 1869 a 2022.</p>
+        </header>
+        <div class="chart-box">
+          <canvas id="chartCensos" role="img" aria-label="Gráfico de líneas con la población total de Argentina en cada censo desde 1869 hasta 2022"></canvas>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="personasTitle">
+    <div class="section__head">
+      <h2 id="personasTitle" class="section__title">Personas</h2>
+      <p class="section__hint">La estructura por edad y el avance del envejecimiento poblacional.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card" style="--accent: #FACC15">
+        <header class="card__head">
+          <h3 class="card__title">Pirámide de población</h3>
+          <p class="card__sub">Habitantes por grupo de edad y sexo registrado al nacer. Total del país.</p>
+        </header>
+        <div class="chart-box chart-box--tall">
+          <canvas id="chartEdades" role="img" aria-label="Pirámide de población de Argentina por grupo de edad y sexo"></canvas>
+        </div>
+      </article>
+
+      <article class="card" style="--accent: #8B5CF6">
+        <header class="card__head">
+          <h3 class="card__title">Población de 65 años y más</h3>
+          <p class="card__sub">Porcentaje sobre la población total, en Argentina y en Catamarca.</p>
+        </header>
+        <div class="chart-box chart-box--tall">
+          <canvas id="chartMayores65" role="img" aria-label="Gráfico de líneas con el porcentaje de población de 65 años y más en Argentina y Catamarca"></canvas>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="territorioTitle">
+    <div class="section__head">
+      <h2 id="territorioTitle" class="section__title">Territorio y servicios</h2>
+      <p class="section__hint">Qué tan lejos está Catamarca del promedio del país y cómo se distribuye su población.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card" style="--accent: #2DD4BF">
+        <header class="card__head">
+          <h3 class="card__title">Catamarca vs. el país</h3>
+          <p class="card__sub">Porcentaje de hogares con cada servicio (la cobertura de salud es sobre personas).</p>
+        </header>
+        <div class="chart-box">
+          <canvas id="chartRadar" role="img" aria-label="Gráfico de radar comparando Catamarca con el total del país en servicios del hogar"></canvas>
+        </div>
+      </article>
+
+      <article class="card card--table" style="--accent: #E879F9">
+        <header class="card__head">
+          <h3 class="card__title">Departamentos de Catamarca</h3>
+          <p class="card__sub">Población 2010 y 2022. Tocá los títulos para ordenar.</p>
+        </header>
+        <div class="table-wrap">
+          <table class="data-table data-table--compact" id="tablaDeptos">
+            <caption class="sr-only">Población de los departamentos de Catamarca en 2010 y 2022</caption>
+            <thead>
+              <tr>
+                <th data-type="text">Departamento</th>
+                <th data-type="number" class="num">2010</th>
+                <th data-type="number" class="num">2022</th>
+                <th data-type="number" class="num">Var. abs.</th>
+                <th data-type="number" class="num">Var. %</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tablaTitle">
+    <div class="section__head">
+      <h2 id="tablaTitle" class="section__title">Tabla de provincias</h2>
+      <p class="section__hint">Todos los indicadores por jurisdicción. Buscá y ordená por cualquier columna.</p>
+    </div>
+
+    <article class="card card--table" style="--accent: #FACC15">
+      <div class="table-toolbar">
+        <label class="search">
+          <span class="sr-only">Buscar provincia</span>
+          <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.9 10.6l4.8 4.8 1.4-1.4-4.8-4.8A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+          <input type="search" id="searchProv" placeholder="Buscar provincia…" autocomplete="off">
+        </label>
+        <p class="table-count" id="tableCount" aria-live="polite"></p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="tablaProvincias">
+          <caption class="sr-only">Indicadores del Censo 2022 por provincia</caption>
+          <thead>
+            <tr>
+              <th data-type="text">Provincia</th>
+              <th data-type="number" class="num">Población 2022</th>
+              <th data-type="number" class="num">Crec. 2010-22 (%)</th>
+              <th data-type="number" class="num">Mujeres</th>
+              <th data-type="number" class="num">Varones</th>
+              <th data-type="number" class="num">Superficie (km²)</th>
+              <th data-type="number" class="num">Densidad (hab/km²)</th>
+              <th data-type="number" class="num">Internet (%)</th>
+              <th data-type="number" class="num">Agua de red (%)</th>
+              <th data-type="number" class="num">Cloaca (%)</th>
+              <th data-type="number" class="num">Gas de red (%)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <p class="footer__title">Fuente de los datos</p>
+      <p class="footer__text">
+        INDEC, <em>Censo Nacional de Población, Hogares y Viviendas 2022. Resultados definitivos</em>.
+        <a href="https://censo.gob.ar/index.php/datos_definitivos/" target="_blank" rel="noopener">censo.gob.ar</a>
+      </p>
+      <p class="footer__text footer__text--muted">
+        Censos históricos: Dirección General de Estadística y Censos de Entre Ríos.
+        Datos abiertos en <code>data.json</code> · Sitio estático con HTML, CSS, JavaScript y Chart.js.
+      </p>
+    </div>
+    <p class="footer__mark">Censo 2022 - Tableros</p>
+  </div>
+</footer>
+
+<noscript>
+  <p class="status">Este tablero necesita JavaScript para dibujar los gráficos.</p>
+</noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
